@@ -10,20 +10,17 @@ The document should include:
 - Detailed specifications and constraints specific to the subsystem
 - Synopsis of the suggested solution
 - Interfaces to other subsystems
-- 3D models of customized mechanical elements*
-- A buildable diagram*
 - A Printed Circuit Board (PCB) design layout*
 - An operational flowchart*
 - A comprehensive Bill of Materials (BOM)
 - Analysis of crucial design decisions
-
-*Note: These technical documentation elements are mandatory only when relevant to the particular subsystem.
 
 
 ## Function of the Subsystem
 
 This segment should elucidate the role of the subsystem within the entire system, detailing its intended function, aligned with the conceptual design.
 
+<br><br>
 
 ## Specifications and Constraints
 
@@ -33,16 +30,19 @@ The team should set specifications for each subsystem. These specifications may 
 
 Every subsystem must incorporate at least one constraint stemming from standards, ethics, or socio-economic factors.
 
+<br><br>
 
 ## Overview of Proposed Solution
 
 Describe the solution and how it will fulfill the specifications and constraints of this subsystem.
 
+<br><br>
 
 ## Interface with Other Subsystems
 
 Provide detailed information about the inputs, outputs, and data transferred to other subsystems. Ensure specificity and thoroughness, clarifying the method of communication and the nature of the data transmitted.
 
+<br><br>
 
 ## Buildable Schematic 
 
@@ -50,21 +50,30 @@ Integrate a buildable electrical schematic directly into the document. If the di
 
 The schematic should be relevant to the design and provide ample details necessary for constructing the model. It must be comprehensive so that someone, with no prior knowledge of the design, can easily understand it. Each related component's value and measurement should be clearly mentioned.
 
+<br><br>
 
 ## Flowchart
 
 For sections including a software component, produce a chart that demonstrates the decision-making process of the microcontroller. It should provide an overview of the device's function without exhaustive detail.
 
+<br><br>
 
-## BOM
+## Bill of Materials (BOM)
 
-Provide a comprehensive list of all necessary components along with their prices and the total cost of the subsystem. This information should be presented in a tabular format, complete with the manufacturer, part number, distributor, distributor part number, quantity, price, and purchasing website URL. If the component is included in your schematic diagram, ensure inclusion of the component name on the BOM (i.e R1, C45, U4).
 
+| Component | Part # | Cost Per ($) | Quantity | Total cost ($) |
+| --- | --- | --- | --- | --- |
+| MCU Devboard | STM32G474RET6 Nucleo | 20.13 | 2 | 40.26 |
+| MCU | STM32G474RET6 | 10.70 | 2 | 21.40 |
+| Programmer | STLINK-V3MINIE | 25.51 | 2 | 51.02
+| Programmer Cable | TC2030-CTX-NL-STDC14 | 43.00 | 2 | 86.00 |
+<br><br>
 
 ## Analysis
 
 Deliver a full and relevant analysis of the design demonstrating that it should meet the constraints and accomplish the intended function. This analysis should be comprehensive and well articulated for persuasiveness.
 
+<br><br>
 
 ## References
 
