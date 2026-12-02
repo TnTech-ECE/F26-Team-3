@@ -1,4 +1,5 @@
 ../Core/Src/sd_test.c:38:5:__io_putchar	16	static
 ../Core/Src/sd_test.c:47:13:SD_CardInserted	16	static
 ../Core/Src/sd_test.c:64:6:SD_Test_Run	704	static
-../Core/Src/sd_test.c:112:6:SD_Test_Poll	16	static
+../Core/Src/sd_test.c:110:13:SD_Append_Line	592	static
+../Core/Src/sd_test.c:122:6:SD_Test_Poll	16	static

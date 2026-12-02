@@ -59,6 +59,7 @@ static void MX_UART4_Init(void);
 /* USER CODE BEGIN PFP */
 bool SD_Test_Run(void);
 void SD_Test_Poll(void);
+bool SD_Log_Line(const char *name, const char *line);
 FRESULT open_append (FIL* ,const char*);
 /* USER CODE END PFP */
 
@@ -102,21 +103,7 @@ int main(void)
   }
   MX_UART4_Init();
   /* USER CODE BEGIN 2 */
-  printf("\r\nSD test starting\r\n");
-  FRESULT fr;
-      FATFS fs;
-      FIL fil;
 
-      /* Open or create a log file and ready to append */
-      f_mount(&fs, "", 0);
-      fr = open_append(&fil, "logfile.txt");
-      if (fr != FR_OK) return 1;
-
-      /* Append a line */
-      f_printf(&fil, "%02u/%02u/%u, %2u:%02u\n",10, 5, 2026, 7, 20);
-
-      /* Close the file */
-      f_close(&fil);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -125,11 +112,11 @@ int main(void)
   {
     /* USER CODE END WHILE */
 
-    /* USER CODE BEGIN 3 */
-	  SD_Test_Poll();
-	  HAL_Delay(500);
+	    /* USER CODE BEGIN 3 */
+	    SD_Test_Poll();
+	    HAL_Delay(500);
+	  /* USER CODE END 3 */
   }
-  /* USER CODE END 3 */
 }
 
 /**
