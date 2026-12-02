@@ -24,6 +24,7 @@
 /* USER CODE BEGIN Includes */
 #include <stdio.h>
 #include <stdbool.h>
+#include <Ulog.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
