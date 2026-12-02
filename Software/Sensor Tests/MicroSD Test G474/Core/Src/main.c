@@ -58,6 +58,7 @@ static void MX_UART4_Init(void);
 /* USER CODE BEGIN PFP */
 bool SD_Test_Run(void);
 void SD_Test_Poll(void);
+FRESULT open_append (FIL* ,const char*);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -101,6 +102,20 @@ int main(void)
   MX_UART4_Init();
   /* USER CODE BEGIN 2 */
   printf("\r\nSD test starting\r\n");
+  FRESULT fr;
+      FATFS fs;
+      FIL fil;
+
+      /* Open or create a log file and ready to append */
+      f_mount(&fs, "", 0);
+      fr = open_append(&fil, "logfile.txt");
+      if (fr != FR_OK) return 1;
+
+      /* Append a line */
+      f_printf(&fil, "%02u/%02u/%u, %2u:%02u\n",10, 5, 2026, 7, 20);
+
+      /* Close the file */
+      f_close(&fil);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -308,6 +323,23 @@ void Error_Handler(void)
   {
   }
   /* USER CODE END Error_Handler_Debug */
+}
+FRESULT open_append (
+    FIL* fp,            /* [OUT] File object to create */
+    const char* path    /* [IN]  File name to be opened */
+)
+{
+    FRESULT fr;
+
+    /* Opens an existing file. If not exist, creates a new file. */
+    fr = f_open(fp, path, FA_WRITE | FA_OPEN_ALWAYS);
+    if (fr == FR_OK) {
+        /* Seek to end of the file to append data */
+        fr = f_lseek(fp, f_size(fp));
+        if (fr != FR_OK)
+            f_close(fp);
+    }
+    return fr;
 }
 #ifdef USE_FULL_ASSERT
 /**
