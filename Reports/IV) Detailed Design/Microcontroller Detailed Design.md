@@ -20,6 +20,8 @@ The document should include:
 
 This segment should elucidate the role of the subsystem within the entire system, detailing its intended function, aligned with the conceptual design.
 
+Big overhead, broad, main goals
+
 <br><br>
 
 ## Specifications and Constraints
@@ -30,18 +32,24 @@ The team should set specifications for each subsystem. These specifications may 
 
 Every subsystem must incorporate at least one constraint stemming from standards, ethics, or socio-economic factors.
 
+
+limitations, necessities of system
 <br><br>
 
 ## Overview of Proposed Solution
 
 Describe the solution and how it will fulfill the specifications and constraints of this subsystem.
 
+what am I going to do about it
 <br><br>
 
 ## Interface with Other Subsystems
 
 Provide detailed information about the inputs, outputs, and data transferred to other subsystems. Ensure specificity and thoroughness, clarifying the method of communication and the nature of the data transmitted.
 
+power system: 3 gpio ins and 2 gpio outs <br>
+pcb: pinout will be utilized in that subsystem more than here <br>
+dsp: working in tandem with that subsystem to ensure sensors ae read and stored
 <br><br>
 
 ## Buildable Schematic 
@@ -50,6 +58,8 @@ Integrate a buildable electrical schematic directly into the document. If the di
 
 The schematic should be relevant to the design and provide ample details necessary for constructing the model. It must be comprehensive so that someone, with no prior knowledge of the design, can easily understand it. Each related component's value and measurement should be clearly mentioned.
 
+*<div align="center">![MCU Pinout](https://hackmd.io/_uploads/rklF0PyxXx.png)</div>*
+*<div align="center">Figure 1: MCU Pinout Schematic</div>*
 <br><br>
 
 ## Flowchart
