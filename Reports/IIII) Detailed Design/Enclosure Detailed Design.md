@@ -20,10 +20,12 @@ The following shall statements comprise the constraints and specifications of th
 - The enclosure shall weight less than 500g in mass.
 - The enclosure shall be able to easily mount to the outside of Unmanned Vehicles.
 - The DL shall be wallet sized (Approx. 2in x 3in x 4in.)
+
 2\. Enclosure Purposes
 - The enclosure shall hinder insects from accessing the interior by protecting any exterior penetration.
 - The enclosure shall allow for easy access for interchanging parts to promote modularity and flexibility in field applications.
 - All components shall be secured using appropriately sized screws for sustainable mounting.
+
 3\. Materials Utilized
 - The enclosure shall implement waterproof grommets or liquid seal with tight fittings at every point of exterior penetration to create a consistent seal using EPDM cord.
 - All 3-D printed parts shall be made of ABS Filament.
@@ -51,6 +53,30 @@ The following shall statements comprise the constraints and specifications of th
 ## 3D Model of Custom Mechanical Components
 
 *Should there be mechanical elements, display diverse views of the necessary 3D models within the document. Ensure the image's readability and appropriate scaling. Offer explanations as required.*
+
+*<div align="center">![Figure 1](https://hackmd.io/_uploads/ByeNcHkgXx.png)</div>*
+*<div align="center">Figure 1: Enclosure Base 1</div>*
+
+*<div align="center">![Figure 2](https://hackmd.io/_uploads/BJGdpSJlQl.png)</div>*
+*<div align="center">Figure 2: Enclosure Base 2</div>*
+
+*<div align="center">![Figure 3](https://hackmd.io/_uploads/HJOJCrygmx.png)</div>*
+*<div align="center">Figure 3: Enclosure 1</div>*
+
+*<div align="center">![Figure 4](https://hackmd.io/_uploads/SJHr0SJxQx.png)</div>*
+*<div align="center">Figure 4: Enclosure 2</div>*
+
+*<div align="center">![Figure 5](https://hackmd.io/_uploads/BkDoArJg7g.png)</div>*
+*<div align="center">Figure 5: Enclosure 3</div>*
+
+*<div align="center">![Figure 6](https://hackmd.io/_uploads/rJURCryxXl.png)</div>*
+*<div align="center">Figure 6: Enclosure 4</div>*
+
+*<div align="center">![Figure 7](https://hackmd.io/_uploads/SkTSk8kl7g.png)</div>*
+*<div align="center">Figure 7: Enclosure Lid</div>*
+
+*<div align="center">![Figure 8](https://hackmd.io/_uploads/SyLY18yxXl.png)</div>*
+*<div align="center">Figure 8: Enclosure Screw Mount</div>*
 
 ## BOM
 
