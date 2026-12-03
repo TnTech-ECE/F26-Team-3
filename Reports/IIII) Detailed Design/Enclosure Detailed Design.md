@@ -3,29 +3,39 @@
 
 ## Function of the Subsystem
 
-*This segment should elucidate the role of the subsystem within the entire system, detailing its intended function, aligned with the conceptual design.*
-
 &emsp; &emsp; With the enclosure subsystem, the goal is to achieve the IP67 rating that is in the specifications for the project while allowing the Data Logger to properly function [1]. If the enclosure does not accomplish this rating, then there is no purpose to the enclosure. While it is not as complicated to develop, it takes many considerations to ensure that there is enough space in the enclosure and systems function while being inside the enclosure.
+
+The function of the enclosure subsystem is explained in the following shall statements
+- The subsystem shall enclose and secure all other subsystems by providing protection and structure for easy accessibility and intuitive field implementation.**
+- The enclosure shall provide a waterproof casing capable of withstanding water and dust from weather and environmental conditions.
+- All components inside the enclosure shall be secured to allow for mobility of the DL.
+- The enclosure shall provide accessibility for troubleshooting and repairing every component.
 
 ## Specifications and Constraints
 
-*This section should provide a list of constraints applicable to the subsystem, along with the rationale behind these limitations.
-Every subsystem must incorporate at least one constraint stemming from standards, ethics, or socio-economic factors.*
+The following shall statements comprise the constraints and specifications of the enclosure.
 
-1\.	Physical Attributes
-- The DL shall be less than 500g in mass
-- The DL shall be entirely self-contained
-- The DL shall be wallet sized (Approx. 1in x 3in x 4in.)
-- The DL may be easily attached to the outside of a UAS, UGV, or USV
+### Specifications
+1\. Physical Limitations
+- The enclosure shall weight less than 500g in mass.
+- The enclosure shall be able to easily mount to the outside of Unmanned Vehicles.
+- The DL shall be wallet sized (Approx. 2in x 3in x 4in.)
+2\. Enclosure Purposes
+- The enclosure shall hinder insects from accessing the interior by protecting any exterior penetration.
+- The enclosure shall allow for easy access for interchanging parts to promote modularity and flexibility in field applications.
+- All components shall be secured using appropriately sized screws for sustainable mounting.
+3\. Materials Utilized
+- The enclosure shall implement waterproof grommets or liquid seal with tight fittings at every point of exterior penetration to create a consistent seal using EPDM cord.
+- All 3-D printed parts shall be made of ABS Filament.
 
-#### Constraints
-1\.	General Operation Constraints
-- This subsystem shall not exceed a cost of $200
+### Constraints
+1\. General Operation Constraints
+- The enclosure subsystem shall not exceed a cost of $200
 - The DL shall have a large operating temperature range (-20ºC ~ 60ºC)
 
 2\.	Standards and Safety Constraints
+- The enclosure shall be protected against water and dust from any side of the enclosure as reflected by an IP 67 Rating [1].
 - The DL shall avoid hazardous materials in accordance with the Federal Hazardous Substances Act [2] 
-- The DL shall be subject to IP67 rating for Dust and Water resistance [1]
 - The DL shall ensure the module and battery are properly grounded, avoiding electrical shorts or shock as laid out in Article 250 of NFPA 70 [3] 
 
 ## Overview of Proposed Solution
@@ -49,9 +59,10 @@ Component | Manufacturer | Part # | Distributor| Distributor # | Cost Per ($) | 
 | Screws **8mm** | Unknown | Unknown | McMaster-Carr | 92467A217 | 0.20 | 50 | 10.03 | [Link](https://www.mcmaster.com/92467A217/) |
 | Screws **10mm** | Unknown | Unknown | McMaster-Carr | 92467A219 | 0.21 | 50 | 10.40 | [Link](https://www.mcmaster.com/92467A219/) |
 | Threaded Inserts | Unknown | Unknown | McMaster-Carr | 94459A160 | 0.24 | 50 | 11.73 | [Link](https://www.mcmaster.com/94459A160/) |
-| Rubber "Insulation" | USA Industrials, Inc. | ZUSA-RC-1165 | United States Plastic Corp | 102110 | 29.37 | 1 | 29.37 | [Link](https://www.usplastic.com/catalog/item.aspx?itemid=170921&v1=&v7=&gad_source=1&gad_campaignid=23497416231&gbraid=0AAAAAD_wVCaBX2YF7l04sk5RXZlmlxgBX&gclid=Cj0KCQiA_bnYBhDcARIsANd3ZIpy1qQoU8jaafYajfZZeRWfVvLo_qKI_ePcq_iKiCCbbwdC0uS2ZGIaAgKNEALw_wcB) |
+| 2mm EPDM Durometer 70A Round Cord | USA Industrials, Inc. | ZUSA-RC-1165 | United States Plastic Corp | 102110 | 29.37 | 1 | 29.37 | [Link](https://www.usplastic.com/catalog/item.aspx?itemid=170921&v1=&v7=&gad_source=1&gad_campaignid=23497416231&gbraid=0AAAAAD_wVCaBX2YF7l04sk5RXZlmlxgBX&gclid=Cj0KCQiA_bnYBhDcARIsANd3ZIpy1qQoU8jaafYajfZZeRWfVvLo_qKI_ePcq_iKiCCbbwdC0uS2ZGIaAgKNEALw_wcB) |
+| ABS Filament | Unknown | Unknown | McMaster-Carr | 1317N537 | 45.00 | 2 | 90.00 | [Link](https://www.mcmaster.com/1317N537/) |
 
-Total Cost for the Enclosure: $ 61.53
+Total Cost for the Enclosure: $ 151.53
 
 Din Rails are a consideration, but at this current stage in the project, we have not nailed down the details for this as a grounding system for the DL. This will help fulfill the constraint of properly grounding the DL when it is implemented.
 
