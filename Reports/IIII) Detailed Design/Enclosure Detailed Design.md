@@ -1,25 +1,11 @@
-# Detailed Design
-
-This document delineates the objectives of a comprehensive system design. Upon reviewing this design, the reader should have a clear understanding of:
-- How the specific subsystem integrates within the broader solution
-- The constraints and specifications relevant to the subsystem
-- The rationale behind each crucial design decision
+# Enclosure Subsystem: Detailed Design
 - The procedure for constructing the solution
-
-## General Requirements for the Document
-
-The document should include:
-- Explanation of the subsystem’s integration within the overall solution
-- Detailed specifications and constraints specific to the subsystem
-- Synopsis of the suggested solution
-- Interfaces to other subsystems
-- 3D models of customized mechanical elements
-- A comprehensive Bill of Materials (BOM)
-- Analysis of crucial design decisions
 
 ## Function of the Subsystem
 
 *This segment should elucidate the role of the subsystem within the entire system, detailing its intended function, aligned with the conceptual design.*
+
+&emsp; &emsp; With the enclosure subsystem, the goal is to achieve the IP67 rating that is in the specifications for the project while allowing the Data Logger to properly function [1]. If the enclosure does not accomplish this rating, then there is no purpose to the enclosure. While it is not as complicated to develop, it takes many considerations to ensure that there is enough space in the enclosure and systems function while being inside the enclosure.
 
 ## Specifications and Constraints
 
@@ -32,24 +18,21 @@ Every subsystem must incorporate at least one constraint stemming from standards
 - The DL shall be wallet sized (Approx. 1in x 3in x 4in.)
 - The DL may be easily attached to the outside of a UAS, UGV, or USV
 
-2\.	Electronics
-- The DL shall have an onboard battery with enough charge to run for 24 hours without being recharged
-- The DL shall have an embedded LED active when data is being logged
-
 #### Constraints
 1\.	General Operation Constraints
 - This subsystem shall not exceed a cost of $200
 - The DL shall have a large operating temperature range (-20ºC ~ 60ºC)
 
 2\.	Standards and Safety Constraints
-- The DL shall avoid hazardous materials in accordance with the Federal Hazardous Substances Act [1] 
-- The DL shall be subject to IP67 rating for Dust and Water resistance [2]
-- The DL shall conform to IEEE standards for thermal dissipation and handheld devices [3]
-- The DL shall ensure the module and battery are properly grounded, avoiding electrical shorts or shock as laid out in Article 250 of NFPA 70 [4] 
+- The DL shall avoid hazardous materials in accordance with the Federal Hazardous Substances Act [2] 
+- The DL shall be subject to IP67 rating for Dust and Water resistance [1]
+- The DL shall ensure the module and battery are properly grounded, avoiding electrical shorts or shock as laid out in Article 250 of NFPA 70 [3] 
 
 ## Overview of Proposed Solution
 
 *Describe the solution and how it will fulfill the specifications and constraints of this subsystem.*
+
+&emsp; &emsp; For the enclosure, the proposed solution for the enclosure involves using a 3D printer to make custom parts that will all come together to make the enclosure. In addition, there are extra components like screws, inserts, and a USB Port for power as a couple of examples. 
 
 ## Interface with Other Subsystems
 
@@ -61,10 +44,24 @@ Every subsystem must incorporate at least one constraint stemming from standards
 
 ## BOM
 
-*Provide a comprehensive list of all necessary components along with their prices and the total cost of the subsystem. This information should be presented in a tabular format, complete with the manufacturer, part number, distributor, distributor part number, quantity, price, and purchasing website URL.*
+Component | Manufacturer | Part # | Distributor| Distributor # | Cost Per ($) | Quantity | Total cost ($) | Purchasing Link
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Screws **8mm** | Unknown | Unknown | McMaster-Carr | 92467A217 | 0.20 | 50 | 10.03 | [Link](https://www.mcmaster.com/92467A217/) |
+| Screws **10mm** | Unknown | Unknown | McMaster-Carr | 92467A219 | 0.21 | 50 | 10.40 | [Link](https://www.mcmaster.com/92467A219/) |
+| Threaded Inserts | Unknown | Unknown | McMaster-Carr | 94459A160 | 0.24 | 50 | 11.73 | [Link](https://www.mcmaster.com/94459A160/) |
+| Rubber "Insulation" | USA Industrials, Inc. | ZUSA-RC-1165 | United States Plastic Corp | 102110 | 29.37 | 1 | 29.37 | [Link](https://www.usplastic.com/catalog/item.aspx?itemid=170921&v1=&v7=&gad_source=1&gad_campaignid=23497416231&gbraid=0AAAAAD_wVCaBX2YF7l04sk5RXZlmlxgBX&gclid=Cj0KCQiA_bnYBhDcARIsANd3ZIpy1qQoU8jaafYajfZZeRWfVvLo_qKI_ePcq_iKiCCbbwdC0uS2ZGIaAgKNEALw_wcB) |
+
+Total Cost for the Enclosure: $ 61.53
+
+Din Rails are a consideration, but at this current stage in the project, we have not nailed down the details for this as a grounding system for the DL. This will help fulfill the constraint of properly grounding the DL when it is implemented.
 
 ## Analysis
 
 *Deliver a full and relevant analysis of the design demonstrating that it should meet the constraints and accomplish the intended function. This analysis should be comprehensive and well articulated for persuasiveness.*
 
 ## References
+[1] International Electrotechnical Commission, “IP Ratings | IEC,” www.iec.ch, 2024. https://www.iec.ch/ip-ratings (accessed Oct. 21, 2026).
+
+[2] “Federal Hazardous Substances Act (FHSA) Requirements,” CPSC.gov, Apr. 04, 2016. https://www.cpsc.gov/Business--Manufacturing/Business-Education/Business-Guidance/FHSA-Requirements (accessed Oct. 09, 2026).
+
+[3] National Fire Protection Association and National Fire Protection Association. National Electrical Code Committee, "Article 250," NEC 2017: NFPA 70 National Electrical Code. Quincy, Ma: National Fire Protection Association, 2016. 
