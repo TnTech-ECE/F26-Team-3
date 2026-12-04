@@ -173,6 +173,19 @@ The PCB subsystem is responsible for interconnecting every component through sig
 <br>
 <br>
 
+## Limitations
+This section is dedicated to the tasks that were incomplete due to development time, part availability, or time constraints.
+*All incomplete tasks will be addressed in Capstone 2*
+  
+   1. Subsystem Schematics
+      - A singular rectangular zone labeled *Power System* is placed where the circuitry for the power system should go. The power system subsystem document has this circuit diagram.
+      - Small component values have not been fully completed due to testing limitations and time constraints.
+      - Pressure Sensor component schematic has not been completed, and the circuitry has not been verified due to testing time constraints. 
+   2. PCB Design
+      - Traces were not connected in Kicad due to time constraints
+      - Filtering components are not currently listed in the schematics nor any calculations have been made to find values for filtering components.     
+<br>
+
 ## References
 
 [1] MEMSIC. (2019). *MMC5983MA three-axis magnetic sensor datasheet (Rev. A)* [Data sheet]. https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/333/MMC5983MA_RevA_4-3-19.pdf
