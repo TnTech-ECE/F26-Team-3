@@ -41,7 +41,7 @@ int __io_putchar(int ch)
     return ch;
 }
 
-static const char TEST_LINE[] = "Hello from STM32 SD test\r\n";
+static const char TEST_LINE[] = "Hello from STM32 SD wowwwww test\r\n";
 
 /* Returns true if a card is present. */
 static bool SD_CardInserted(bool currently_mounted)
@@ -107,7 +107,17 @@ bool SD_Test_Run(void)
     printf("SD TEST FAILED: data mismatch\r\n");
     return false;
 }
+static void SD_Append_Line(const char *name, const char *line)
+{
+    FIL  f;
+    UINT n;
 
+    if (f_open(&f, name, FA_WRITE | FA_OPEN_ALWAYS) == FR_OK) {
+        f_lseek(&f, f_size(&f));
+        f_write(&f, line, strlen(line), &n);
+        f_close(&f);
+    }
+}
 /* Call every ~500 ms from the main loop. Handles insert/remove. */
 void SD_Test_Poll(void)
 {
@@ -123,4 +133,9 @@ void SD_Test_Poll(void)
         f_mount(NULL, FS_PATH, 0);   /* unmount */
         mounted = false;
     }
+    if (mounted) {
+            SD_Append_Line("logfile.txt", "10/05/2026,  7:20\n");
+        }
 }
+
+

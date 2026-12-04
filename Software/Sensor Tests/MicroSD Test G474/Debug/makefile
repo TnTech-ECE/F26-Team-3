@@ -64,8 +64,8 @@ all: main-build
 main-build: MicroSD\ Test.elf secondary-outputs
 
 # Tool invocations
-MicroSD\ Test.elf MicroSD\ Test.map: $(OBJS) $(USER_OBJS) C:\Users\twirl\OneDrive\Documents\Capstone\Sensor\ Tests\MicroSD\ Test\STM32G474RETX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "MicroSD Test.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Users\twirl\OneDrive\Documents\Capstone\Sensor Tests\MicroSD Test\STM32G474RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="MicroSD Test.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+MicroSD\ Test.elf MicroSD\ Test.map: $(OBJS) $(USER_OBJS) C:\Users\nicol\OneDrive\Documents\GitHub\F26-Team-3\Software\Sensor\ Tests\MicroSD\ Test\ G474\STM32G474RETX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "MicroSD Test.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Users\nicol\OneDrive\Documents\GitHub\F26-Team-3\Software\Sensor Tests\MicroSD Test G474\STM32G474RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="MicroSD Test.map" -Wl,--gc-sections -static -z noexecstack --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

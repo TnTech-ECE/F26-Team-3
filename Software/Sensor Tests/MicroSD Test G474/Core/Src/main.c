@@ -24,6 +24,7 @@
 /* USER CODE BEGIN Includes */
 #include <stdio.h>
 #include <stdbool.h>
+#include <Ulog.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -58,6 +59,8 @@ static void MX_UART4_Init(void);
 /* USER CODE BEGIN PFP */
 bool SD_Test_Run(void);
 void SD_Test_Poll(void);
+bool SD_Log_Line(const char *name, const char *line);
+FRESULT open_append (FIL* ,const char*);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -100,7 +103,7 @@ int main(void)
   }
   MX_UART4_Init();
   /* USER CODE BEGIN 2 */
-  printf("\r\nSD test starting\r\n");
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -109,11 +112,11 @@ int main(void)
   {
     /* USER CODE END WHILE */
 
-    /* USER CODE BEGIN 3 */
-	  SD_Test_Poll();
-	  HAL_Delay(500);
+	    /* USER CODE BEGIN 3 */
+	    SD_Test_Poll();
+	    HAL_Delay(500);
+	  /* USER CODE END 3 */
   }
-  /* USER CODE END 3 */
 }
 
 /**
@@ -308,6 +311,23 @@ void Error_Handler(void)
   {
   }
   /* USER CODE END Error_Handler_Debug */
+}
+FRESULT open_append (
+    FIL* fp,            /* [OUT] File object to create */
+    const char* path    /* [IN]  File name to be opened */
+)
+{
+    FRESULT fr;
+
+    /* Opens an existing file. If not exist, creates a new file. */
+    fr = f_open(fp, path, FA_WRITE | FA_OPEN_ALWAYS);
+    if (fr == FR_OK) {
+        /* Seek to end of the file to append data */
+        fr = f_lseek(fp, f_size(fp));
+        if (fr != FR_OK)
+            f_close(fp);
+    }
+    return fr;
 }
 #ifdef USE_FULL_ASSERT
 /**
