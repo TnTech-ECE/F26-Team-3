@@ -10,9 +10,7 @@ The document should include:
 - Detailed specifications and constraints specific to the subsystem
 - Synopsis of the suggested solution
 - Interfaces to other subsystems
-- A Printed Circuit Board (PCB) design layout*
 - An operational flowchart*
-- A comprehensive Bill of Materials (BOM)
 - Analysis of crucial design decisions
 
 
@@ -21,6 +19,8 @@ The document should include:
 This segment should elucidate the role of the subsystem within the entire system, detailing its intended function, aligned with the conceptual design.
 
 Big overhead, broad, main goals
+
+&emsp;&emsp;This subsystem will function as the brain of the Data Logger. It will take in data from various connection types such as SPI, I2C, UART, and GPIO in order to effectively send data to the Data Processing and Storage system as well as 
 
 <br><br>
 
@@ -50,6 +50,13 @@ Provide detailed information about the inputs, outputs, and data transferred to 
 power system: 3 gpio ins and 2 gpio outs <br>
 pcb: pinout will be utilized in that subsystem more than here <br>
 dsp: working in tandem with that subsystem to ensure sensors ae read and stored
+
+### Power System Interface
+
+### Data Processing and Storage Interface
+
+### PCB Interface
+
 <br><br>
 
 ## Buildable Schematic 
@@ -64,7 +71,8 @@ The schematic should be relevant to the design and provide ample details necessa
 
 ## Flowchart
 
-For sections including a software component, produce a chart that demonstrates the decision-making process of the microcontroller. It should provide an overview of the device's function without exhaustive detail.
+*<div align="center">![Microcontroller Decision Flowchart](https://hackmd.io/_uploads/r1GirUee7e.png)</div>*
+*<div align="center">Figure 2: MCU Decision Flowchart</div>*
 
 <br><br>
 
