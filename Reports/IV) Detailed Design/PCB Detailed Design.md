@@ -141,8 +141,33 @@ In the efforts of testing components with breakout boards, the PCB will utilize 
 <br>
 <br>
 
-# Analysis of Crucial Design Decisions (WIP)
+# Analysis of Crucial Design Decisions
 
+The PCB subsystem is responsible for interconnecting every component through signal traces while distributing and regulating power from the external battery throughout the board. The following design decisions are based on the project specifications and constraints.
+
+1. Physical Stackup, Traces, and Protocols
+
+   - The PCB will utilize a multilayer design to organize and isolate sensitive signal traces, minimizing crosstalk and electromagnetic interference (EMI) while separating power traces.
+   - Since the majority of components are SMDs, vias will be extensively used to connect traces between layers and prevent routing collisions or overlaps.
+   - All I2C devices will share common SDA (data) and SCL (clock) lines with associated pull-up resistors. The pull-up resistor values have not yet been calculated due to time constraints.
+   - The microSD card slot is the only peripheral utilizing the SPI communication protocol and will be interfaced directly with the MCU.
+   - The GPS module supports both UART and I2C communication. UART will be used as the primary communication protocol but has extra test point pads pre-traced for I2C support.
+   - Integration with the power subsystem will include filtering components such as capacitors, inductors, and a Pi filter to reduce noise and improve power quality.
+   - PCB trace widths will be designed based on a maximum allowable temperature rise of 10°C and verified using a trusted trace-width calculator. [7]
+
+2. Physical Integration with Enclosure
+
+   - The PCB will be mounted to the enclosure using standoffs and screws.
+   - M3 or M4 mounting hardware will most likely be used for securing the PCB to the enclosure.
+   - The microSD card slot and USB-C connector will be positioned along the internal edge of the enclosure to allow user access through a waterproof cover.
+   - The PCB dimensions will be approximately **74 mm × 47 mm**, allowing it to fit within the **84 mm × 57 mm** internal enclosure area.
+
+3. Manufacturing [6]
+
+   - PCB manufacturing recommendations will be coordinated with Valinor and Team 3. Fabrication will most likely be completed through JLCPCB or PCBWay.
+   - Where possible, additional spacing will be maintained between traces and components to improve manufacturability and reliability.
+   - Standard PCB layout practices, including trace angles greater than 45 degrees and balanced copper plane distribution, will be followed.
+   - Design for Manufacturability (DFM) guidelines will be adhered to, with all design rules exceeding the minimum manufacturable tolerances.
 
 
 <br>
@@ -159,3 +184,7 @@ In the efforts of testing components with breakout boards, the PCB will utilize 
 [4] Tag-Connect LLC. (n.d.). *TC2030-CTX: 6-pin cable with retaining legs* [Data sheet]. https://s3.amazonaws.com/snapeda/datasheet/TC2030-CTX_Tag-Connect_LLC.pdf
 
 [5] STMicroelectronics. (2024). *STM32G474xB, STM32G474xC, STM32G474xE: Arm® Cortex®-M4 32-bit MCU+FPU, 170 MHz/213 DMIPS, 128 KB SRAM, rich analog, math accelerator, 184 ps 12-channel high-resolution timer* [Data sheet]. https://www.st.com/resource/en/datasheet/stm32g474cb.pdf
+
+[6] HT Global Circuits Team. (2026, September 28). PCB routing? Routing tips & rules for reliable manufacturable PCB boards. HT Global Circuits. https://www.htglobalcircuits.com/blog/4-simple-tips-efficient-pcb-routing/
+
+[7] DigiKey Electronics. (n.d.). PCB trace width conversion calculator. DigiKey. https://www.digikey.com/en/resources/conversion-calculators/conversion-calculator-pcb-trace-width
