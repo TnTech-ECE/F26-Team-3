@@ -1,0 +1,4 @@
+../Core/Src/sd_test.c:39:5:__io_putchar	1
+../Core/Src/sd_test.c:48:13:SD_CardInserted	2
+../Core/Src/sd_test.c:67:6:SD_Test_Run	11
+../Core/Src/sd_test.c:125:6:SD_Test_Poll	8
