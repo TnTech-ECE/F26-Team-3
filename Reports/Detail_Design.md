@@ -143,27 +143,7 @@ In the efforts of testing components with breakout boards, the PCB will utilize 
 
 # Analysis of Crucial Design Decisions (WIP)
 
-Referencing the Conceptual Design Document
 
-&emsp; &emsp; The PCB will act as the foundation for the module and will be populated with the necessary instrumentation components as well as a power management system that accommodates battery charging. The PCB will be utilizing all types of signals as it holds all of the components. It will also be able to mount to unmanned vehicles utilizing the enclosure it will be contained in. 
-
-&emsp; &emsp; The primary components located on the PCB are as follows: 
-
-- Microcontroller (MCU): Shall process and interpret data from sensors, then formats and write data to the microSD card. 
-
-- Inertial Measurement Unit: Shall measure linear acceleration and interface with MCU 
-
-- GPS: Shall record time stamps received from GPS satellite connection and interface with MCU. 
-
-- Temperature Sensor: Shall read ambient temperature and interface with MCU. 
-
-- Pressure Sensor: Shall read ambient pressure and interface with MCU. 
-
-- Magnetometer: Shall measure the strength, direction, or relative changes of a magnetic field and interface with MCU. 
-
-- SD Card Reader/Writer: Shall accept data transmission from MCU after data is formatted to specification and write that data to the SD card. 
-
-- USB-C connector: Acts as the primary connector for the charging cable. Shall supply power through *standard USB-C protocol* to both the battery and components when cable is connected. The USB-C charging system shall comply with the safety constraints listed in the *High-Level Solution* section.
 
 <br>
 <br>
