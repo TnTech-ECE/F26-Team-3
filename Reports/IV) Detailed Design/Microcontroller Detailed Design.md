@@ -17,31 +17,34 @@ The document should include:
 &emsp;&emsp;This subsystem will function as the brain of the Data Logger. It will take in data from the included sensors through various connection types such as SPI, I2C, UART, and GPIO. The microcontroller will ensure that the data recieved is properly transmitted and written out onto the MicroSD caard in ULog format. There will be checks in place so that the data nor the SD card itself is corrupted during this process. It will be housed on the PCB and be isolated from the sensors to avoid as much noise as possible. 
 <br><br>
 
-## Specifications and Constraints
+## Specifications and Constraints (TO DO)
+### Specifications
+&emsp;&emsp;The microcontroller chosen for this project is the STM32G474RET6. This microcontroller was chosen over similar models (M32L4 or STM32L4+ series) due to first, its speed. The G474 has a speed of 170 MHz compared to the other's 80 or 120 MHz. It also wins in terms of it's integrated analog, it is better suited for battery monitoring as well as analog sensing which is needed both for the onboard rechargable battery as well as the many analog sensors that will be implemented on the PCB. This microcontroller will allow for the reading of all attached sensors as well as writing the data from these sensors out to the microSD through ULog format. The firmware needed for this subsystem will be written in C and designed using the STM32CubeMX software. 
 
+### Constraints (TO DO)
 This section should provide a list of constraints applicable to the subsystem, along with the rationale behind these limitations. For instance, constraints can stem from physics-based limitations or requirements, subsystem prerequisites, standards, ethical considerations, or socio-economic factors.
-
-The team should set specifications for each subsystem. These specifications may require modifications, which must be authorized by the team. It could be necessary to impose additional constraints as further information becomes available.
 
 Every subsystem must incorporate at least one constraint stemming from standards, ethics, or socio-economic factors.
 
+- This MCU was specifically requested by Team 3's sponsor Valinor Dispatch
+- 
 
-limitations, necessities of system
+
 <br><br>
 
-## Overview of Proposed Solution
+## Overview of Proposed Solution (TO DO)
 
 Describe the solution and how it will fulfill the specifications and constraints of this subsystem.
 
 what am I going to do about it
 <br><br>
 
-## Interface with Other Subsystems
+## Interface with Other Subsystems (In progress)
 
 Provide detailed information about the inputs, outputs, and data transferred to other subsystems. Ensure specificity and thoroughness, clarifying the method of communication and the nature of the data transmitted.
 
 power system: 3 gpio ins and 2 gpio outs <br>
-pcb: pinout will be utilized in that subsystem more than here <br>
+pcb: pinout will be utilized in that subsystem more than here (look at fig 1) <br>
 dsp: working in tandem with that subsystem to ensure sensors ae read and stored
 
 ### Power System Interface
@@ -52,14 +55,15 @@ dsp: working in tandem with that subsystem to ensure sensors ae read and stored
 
 <br><br>
 
-## Buildable Schematic 
-
-Integrate a buildable electrical schematic directly into the document. If the diagram is unreadable or improperly scaled, the supervisor will deny approval. Divide the diagram into sections if the text and components seem too small.
+## Buildable Schematic (add paragraph)
 
 The schematic should be relevant to the design and provide ample details necessary for constructing the model. It must be comprehensive so that someone, with no prior knowledge of the design, can easily understand it. Each related component's value and measurement should be clearly mentioned.
 
 *<div align="center">![MCU Pinout](https://hackmd.io/_uploads/rklF0PyxXx.png)</div>*
 *<div align="center">Figure 1: MCU Pinout Schematic</div>*
+
+- SPI
+- 
 <br><br>
 
 ## Flowchart
@@ -69,7 +73,7 @@ The schematic should be relevant to the design and provide ample details necessa
 
 <br><br>
 
-## Bill of Materials (BOM)
+## Bill of Materials (BOM) (NEEDS UPDATE)
 
 
 | Component | Part # | Cost Per ($) | Quantity | Total cost ($) |
