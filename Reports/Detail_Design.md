@@ -1,5 +1,6 @@
 # <div align="center">PCB Subsystem Detailed Design - Team 3</div>
 <div align="center">Sean Ottaway</div>
+<div align="center">Tennessee Technological University Electrical and Computer Engineering</div>
 
 # Function of the Subsystem
 
