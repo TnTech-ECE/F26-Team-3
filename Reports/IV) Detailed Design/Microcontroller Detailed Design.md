@@ -10,7 +10,6 @@ The document should include:
 - Detailed specifications and constraints specific to the subsystem
 - Synopsis of the suggested solution
 - Interfaces to other subsystems
-- An operational flowchart*
 - Analysis of crucial design decisions
 
 
@@ -20,7 +19,9 @@ This segment should elucidate the role of the subsystem within the entire system
 
 Big overhead, broad, main goals
 
-&emsp;&emsp;This subsystem will function as the brain of the Data Logger. It will take in data from various connection types such as SPI, I2C, UART, and GPIO in order to effectively send data to the Data Processing and Storage system as well as 
+&emsp;&emsp;This subsystem will function as the brain of the Data Logger. It will take in data through various connection types such as SPI, I2C, UART, and GPIO. The microcontroller will ensure that the data recieved is properly transmitted and written out onto the MicroSD caard in ULog format. There will be checks in place so that the data nor the SD card itself is corrupted during this process. It will be housed on the PCB and be isolated from the sensors to avoid as much noise as possible. 
+
+in order to effectively send data to the Data Processing and Storage system as well as 
 
 <br><br>
 
