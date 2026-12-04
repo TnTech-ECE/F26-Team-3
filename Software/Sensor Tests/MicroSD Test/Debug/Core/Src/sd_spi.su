@@ -1,0 +1,12 @@
+../Core/Src/sd_spi.c:47:16:xchg	32	static
+../Core/Src/sd_spi.c:54:12:wait_ready	24	static
+../Core/Src/sd_spi.c:64:13:deselect	8	static
+../Core/Src/sd_spi.c:70:12:select_card	8	static
+../Core/Src/sd_spi.c:80:12:rcvr_datablock	32	static
+../Core/Src/sd_spi.c:96:12:xmit_datablock	24	static
+../Core/Src/sd_spi.c:109:16:send_cmd	24	static
+../Core/Src/sd_spi.c:140:9:SD_SPI_Init	32	static
+../Core/Src/sd_spi.c:185:9:SD_SPI_Status	4	static
+../Core/Src/sd_spi.c:190:9:SD_SPI_Read	32	static
+../Core/Src/sd_spi.c:205:9:SD_SPI_Write	32	static
+../Core/Src/sd_spi.c:220:9:SD_SPI_Ioctl	40	static
