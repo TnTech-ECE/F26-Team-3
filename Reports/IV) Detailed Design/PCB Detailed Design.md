@@ -66,50 +66,50 @@ In the efforts of testing components with breakout boards, the PCB will utilize 
 
 # Printed Circuit Board Component Schematics
   This section includes the PCB schematics of individual components as well as a zoning layout for the location of the components. All components running off the I2C protocol will share the same data and clock pins via MCU. Pins labeled as VDD are connected to the main 3.3V power rail and pins labelled VDDIO are connected to the PI Filter which is powered through the main 3.3V power rail. 
-*<div align="center">![Figure 1](../Documentation/Electrical/Schematics/Sources/Magnetometer.png)</div>*
+*<div align="center">![Figure 1](../../Documentation/Electrical/Schematics/Sources/Magnetometer.png)</div>*
 *<div align="center">Figure 1 – Magnetometer Schematic</div>*
 *Figure 1* shows the circuit diagram for the MMC5983MA Magnetometer. This component will run off the I2C protocol and uses two decoupling capacitors per manufacturer’s specifications [1]. This component is responsible for measuring ambient electromagnetic fields and interfaces directly with the MCU. Also includes 2.54mm pins for expansion for diagnostics. 
 
 <br>
 
-*<div align="center">![Figure 2](../Documentation/Electrical/Schematics/Sources/Temp.png)</div>*
+*<div align="center">![Figure 2](../../Documentation/Electrical/Schematics/Sources/Temp.png)</div>*
 *<div align="center">Figure 2 – Temperature Sensor Schematic</div>*
 *Figure 2* includes the TMP117AIDVR temperature sensor. This component will run off the I2C protocol. The ADD0 pin is an optional pin that can be utilized by pairing multiple I2C compatible temperature sensors and has an open bridge trace if needed to be bridged. Has a standard 0.1uF decoupling capacitor, per manufacturer’s specifications. A 10k pull up resistor was placed on the ALERT pin to keep it at logic high as it will go unused; *Data sheet recommends this* [2]. 
 
 <br>
 
-*<div align="center">![Figure 3](../Documentation/Electrical/Schematics/Sources/IMU.png)</div>*
+*<div align="center">![Figure 3](../../Documentation/Electrical/Schematics/Sources/IMU.png)</div>*
 *<div align="center">Figure 3 – IMU Schematic</div>*
 *Figure 3* includes the circuit diagram for the BMI323 IMU (Inertial Measurement Unit). This component runs off the I2C protocol and is responsible for reading the data logger’s acceleration and rotational rate in 3D space. This component might need to receive secondary power through a PI Filter, which has been assigned to the VDDIO label. Two 0.1uF decoupling capacitors are utilized. The manufacturer’s data sheet has two extra pull up resistors outside of the default I2C pull up resistors, so a 3-point test point was implemented to bridge connections if needed [3]. Two INT pins are being utilized outside of the I2C protocol as this component utilizes interrupt pins controlled directly from the MCU at logic level voltage. 
 
 <br>
 
-*<div align="center">![Figure 4](../Documentation/Electrical/Schematics/Sources/GPS.png)</div>*
+*<div align="center">![Figure 4](../../Documentation/Electrical/Schematics/Sources/GPS.png)</div>*
 *<div align="center">Figure 4 – GPS Unit Schematic</div>*
 *Figure 4* shows the circuit diagram for the M10S GPS Unit. This component is responsible for recording time stamps. The team has decided to run this component from the UART protocol, but we are also implementing support for I2C as a backup protocol. The UART RX0 and TX0 pins have bridged test points where the I2C data and clock pins have unbridged test points. This GPS unit has plenty of extra pins, the team plans to keep those accessible through 2.54mm pins for diagnostic and optional expansion. 
 
 <br>
 
-*<div align="center">![Figure 5](../Documentation/Electrical/Schematics/Sources/SD_Card.png)</div>*
+*<div align="center">![Figure 5](../../Documentation/Electrical/Schematics/Sources/SD_Card.png)</div>*
 *<div align="center">Figure 5 – Micro SD Card Slot Schematic</div>*
 *Figure 5* shows the circuit diagram for the micro sd card slot. This component is responsible for storing the formatted data and runs off the SPI protocol. All traces that are responsible for signal data are using 20k-ohm pull up resistors per manufacturer specifications [4]. 
 
 <br>
 
-*<div align="center">![Figure 6](../Documentation/Electrical/Schematics/Sources/Pressure.png)</div>*
+*<div align="center">![Figure 6](../../Documentation/Electrical/Schematics/Sources/Pressure.png)</div>*
 *<div align="center">Figure 6 – Pressure Sensor Schematic</div>*
 *Figure 6* shows the circuit diagram for the BMP384 pressure sensor. This component is responsible for measuring ambient pressure and runs off the I2C protocol. This component has its I2C protocol pins connected but the team has not finished testing this component therefore, the circuit diagram is not finished. 
 
 <br>
 
-*<div align="center">![Figure 7](../Documentation/Electrical/Schematics/Sources/MCU.png)</div>*
+*<div align="center">![Figure 7](../../Documentation/Electrical/Schematics/Sources/MCU.png)</div>*
 *<div align="center">Figure 7 – Microcontroller Schematic</div>*
 *Figure 7* shows the circuit diagram for the STM32G474RET6 MCU [5]. This is the primary component that handles sensor data and is connected to most of the components on the PCB via signal traces. Primary I2C traces with pull up resistors have been connected as well as extra GPIO traces for extra component peripheral pins, labeled as “Primary I2C Lines”, “IMU Unit”, and “SD Card”. The team has decided to include an external crystal oscillator component as the internal oscillator does not meet the module’s specifications. Considering this is a standalone MCU chip, the chip needs to be programmed through STM’s proprietary programming cable, labeled in Figure 7 as “TC2030-CTX” [4].
 
 <br>
 
 # PCB Component Zoning Overview
-*<div align="center">![Figure 8](../Documentation/Electrical/Schematics/Sources/PCB_Zone.png)</div>*
+*<div align="center">![Figure 8](../../Documentation/Electrical/Schematics/Sources/PCB_Zone.png)</div>*
 *<div align="center">Figure 8 – PCB Component Zoning</div>*
 *Figure 8* shows the primary component zones chosen for the PCB. Each component has its own dedicated area on the PCB as certain components need to be placed away from others for performance standards. The GPS and Magnetometer are located at the top of the PCB away from the other components to avoid signal interference. The IMU is placed in the center of the PCB and will be programmed with offset parameters to account for the mounted vehicle’s center of mass. The power system is placed in the bottom left of the PCB as the battery’s power cable will come from under the PCB and plug into a JST connector on the edge of the board. The micro SD card slot is placed near the edge of the board for easy access. The MCU and programming cable contacts are placed near the middle as the MCU needs to connect to every component via signal traces. Component placement is subjected to change if needed. 
 
