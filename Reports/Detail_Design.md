@@ -1,3 +1,6 @@
+# <div align="center">PCB Subsystem Detailed Design - Team 3</div>
+<div align="center">Sean Ottaway</div>
+
 # Function of the Subsystem
 
 The primary subsystem of this document is the printed circuit board (PCB) details and layout. The PCB is one of the primary subsystems for this project and serves as the physical medium between component integration, power, and power regulation systems. The PCB accommodates the components and facilitates the signal routing between them and establishes a platform for power regulation such as the power regulation system and battery charging system. This subsystem interfaces directly with the microcontroller subsystem, the power subsystem as well as the enclosure subsystem.
@@ -137,7 +140,7 @@ In the efforts of testing components with breakout boards, the PCB will utilize 
 <br>
 <br>
 
-# Analysis of Crucial Design Decisions
+# Analysis of Crucial Design Decisions (WIP)
 
 Referencing the Conceptual Design Document
 
