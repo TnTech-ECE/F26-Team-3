@@ -19,7 +19,7 @@
 <br><br>
 
 ## Overview of Proposed Solution
-&emsp; &emsp;This subsystem is made up almost entirely of firmware that will interface with the sensors onboard the PCB and write out in ULog format to the MicroSD card. The firmware needed for this subsystem will consist of 5 main parts: 
+&emsp;&emsp;This subsystem is made up almost entirely of firmware that will interface with the sensors onboard the PCB and write out in ULog format to the MicroSD card. The firmware needed for this subsystem will consist of 5 main parts: 
 
 1\. **Setup**
 - This section will initialize all the peripherals needed. It will also initialize each of the four tasks needed and the ring buffer required for the logger task. It will also handle mounting the microSD card.
@@ -72,13 +72,10 @@ Provide detailed information about the inputs, outputs, and data transferred to 
 <br><br>
 
 ## Analysis
-Deliver a full and relevant analysis of the design demonstrating that it should meet the constraints and accomplish the intended function. This analysis should be comprehensive and well articulated for persuasiveness.
-
+&emsp;&emsp;This subsystem will use many different connection types in order to read in data from multiple sensors on the DL and will write out this data to a MicroSD card using FATFS in Ulog format. It will achieve this through 3 main connection types, SPI, I2C, and UART. The firmware will consist of 5 main tasks: Setup, Sensor, Analyzer, Logger, and Supervisor. These tasks will work together to ensure that the MCU system takes in data at the appropriate frequencies, will keep the RGB LED up to date on what is going on internally, and will prevent the corruption of the data and/or the SD card during write out.
 <br><br>
 
 ## References
-All sources that have contributed to the detailed design and are not considered common knowledge should be duly cited, incorporating multiple references.
-
 [1] “STM32G474xB STM32G474xC STM32G474xE: Arm® Cortex®-M4 32-bit MCU+FPU, 170 MHz / 213 DMIPS, 128 KB SRAM, rich analog, math acc, 184 ps 12 chan Hi-res timer, Datasheet DS12288 Rev. 6,” www.st.com. https://www.st.com/resource/en/datasheet/stm32g474cb.pdf (accessed Dec. 04, 2026).
 
 [2] Federal Communications Commission, "Radio Frequency Devices," Electronic Code of Federal Regulations, Title 47, Part 15, Subpart B (Unintentional Radiators), §§ 15.101-15.123. [Online]. Available: https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-B (accessed Dec. 04, 2026).
