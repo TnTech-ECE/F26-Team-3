@@ -38,8 +38,6 @@
 <br><br>
 
 ## Interface with Other Subsystems
-Provide detailed information about the inputs, outputs, and data transferred to other subsystems. Ensure specificity and thoroughness, clarifying the method of communication and the nature of the data transmitted.
-
 ### Power System Interface
 &emsp; &emsp;The microcontroller will have 5 total pins connected to the power system of the DL. These pins will be two GPIO output pins, seen on the left side of the buildable schematic below, one of with controls the charging of the onboard battery (ChgEn) and the other controls the powering off of the DL(Power_Enable). The microcontroller will also have 3 GPIO input pins coming from the power system, one will read in if the battery is getting low (PGood), one tells the microcontroller if the battery is actively charging (Charging), and one tells the microcontroller if the power switch has been turned off. These pins will help inform the microcontroller of the state of the battery as well as ensure proper write out onto the SD card upon a power off.
 
@@ -50,16 +48,14 @@ Provide detailed information about the inputs, outputs, and data transferred to 
 &emsp; &emsp;The microcontroller interfaces with the PCB subsystem through the pins present on the MCU. Seen below is the buildable schematic and on this schematic are the many different pins being utilized by the microcontroller. Each of these pins is routed to their respective sensors and components on the PCB so that the system as a whole can accomplish the task of gathering data and writing out to a MicroSD card. The SPI pins being utilized on the MCU will be routed to the MicroSD card reader. The UART pins will be routed to the GPS module. The I2C pins will be routed to the Magnometer, Temperature Sensor, IMU, and the Pressure Sensor. The GPIO pins seen on the left of the schematic will be routed to the power system. The SYS_J pins will be routed to pinholes used for programming the microcontroller. There are also 3 GPIO output pins that will be utilized for the RGB LED. There will also be a Ring Crystal Oscillator attached to the MCU as well for the clock. All of the detailed routings for these can be seen in the PCB Subsystem Detailed Design.
 <br><br>
 
-## Buildable Schematic (add paragraph)
+## Buildable Schematic
 *<div align="center">![MCU Pinout](https://hackmd.io/_uploads/Bkv15iglXx.png)</div>*
 *<div align="center">Figure 1: MCU Pinout Schematic</div>*
 <br><br>
 
 ## Flowchart
-
 *<div align="center">![Microcontroller Decision Flowchart](https://hackmd.io/_uploads/r1GirUee7e.png)</div>*
 *<div align="center">Figure 2: MCU Decision Flowchart</div>*
-
 <br><br>
 
 ## Bill of Materials (BOM)
