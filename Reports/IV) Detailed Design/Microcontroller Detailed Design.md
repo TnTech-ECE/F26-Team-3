@@ -2,15 +2,6 @@
 
 ---
 
-## General Requirements for the Document
-
-The document should include:
-
-- Synopsis of the suggested solution
-- Interfaces to other subsystems
-- Analysis of crucial design decisions
-
-
 ## Function of the Subsystem
 &emsp;&emsp;This subsystem will function as the brain of the Data Logger. It will take in data from the included sensors through various connection types such as SPI, I2C, UART, and GPIO. The microcontroller will ensure that the data recieved is properly transmitted and written out onto the MicroSD caard in ULog format. There will be checks in place so that the data nor the SD card itself is corrupted during this process. It will be housed on the PCB and be isolated from the sensors to avoid as much noise as possible. 
 <br><br>
@@ -27,39 +18,41 @@ The document should include:
 - The DL shall not exceed unintentional-radiator emission limits of the standard FCC 47 CFR Part 15 Subpart B [2]
 <br><br>
 
-## Overview of Proposed Solution (TO DO)
+## Overview of Proposed Solution
+&emsp; &emsp;This subsystem is made up almost entirely of firmware that will interface with the sensors onboard the PCB and write out in ULog format to the MicroSD card. The firmware needed for this subsystem will consist of 5 main parts: 
 
-Describe the solution and how it will fulfill the specifications and constraints of this subsystem.
+1\. **Setup**
+- This section will initialize all the peripherals needed. It will also initialize each of the four tasks needed and the ring buffer required for the logger task. It will also handle mounting the microSD card.
 
-what am I going to do about it
+2\. **Sensor Task**
+- The sensor task will read the data coming from the sensors at regular intervals and push the data to the next task for analysis.
+
+3\. **Analyzer Task**
+- This task will take the data analysis curated by Nic through the Data Analysis subsystem and implement it on the microcontroller before pushing the data to the logger.
+
+4\. **Logger Task**
+- The logger task takes the data from the analyzer task and writes out in ULog format to the microSD card. A ring buffer is used to keep the sensor and the logger from interrupting the other’s timing and throwing each other off balance.
+
+5\. **Supervisor Task**
+- This task determines when and if the logger should be actively writing out or not based on a few different factors. It checks if the microSD card has been inserted and has power, if so it tells the logger to write out, if not it flushes the buffer to keep it from getting full of old data.
 <br><br>
 
-## Interface with Other Subsystems (In progress)
-
+## Interface with Other Subsystems
 Provide detailed information about the inputs, outputs, and data transferred to other subsystems. Ensure specificity and thoroughness, clarifying the method of communication and the nature of the data transmitted.
 
-power system: 3 gpio ins and 2 gpio outs <br>
-pcb: pinout will be utilized in that subsystem more than here (look at fig 1) <br>
-dsp: working in tandem with that subsystem to ensure sensors ae read and stored
-
 ### Power System Interface
+&emsp; &emsp;The microcontroller will have 5 total pins connected to the power system of the DL. These pins will be two GPIO output pins, seen on the left side of the buildable schematic below, one of with controls the charging of the onboard battery (ChgEn) and the other controls the powering off of the DL(Power_Enable). The microcontroller will also have 3 GPIO input pins coming from the power system, one will read in if the battery is getting low (PGood), one tells the microcontroller if the battery is actively charging (Charging), and one tells the microcontroller if the power switch has been turned off. These pins will help inform the microcontroller of the state of the battery as well as ensure proper write out onto the SD card upon a power off.
 
 ### Data Processing and Storage Interface
+&emsp; &emsp;The microcontroller utilizes 3 main connection types in order to communicate with the sensors present on the DL. These types are: SPI, UART, and I2C. The microcontroller will use these pins to read in data from the sensors and then will send the data to the data processing subsystem in order to be parsed and processed for the information needed from them. Some of these processes will be present on the MCU using pre-processing and some will be processed after beign written to the SD card using MATLAB, both of these types of processing are addressed in the Data Processing and Storage Subsystem.
 
 ### PCB Interface
-
+&emsp; &emsp;The microcontroller interfaces with the PCB subsystem through the pins present on the MCU. Seen below is the buildable schematic and on this schematic are the many different pins being utilized by the microcontroller. Each of these pins is routed to their respective sensors and components on the PCB so that the system as a whole can accomplish the task of gathering data and writing out to a MicroSD card. The SPI pins being utilized on the MCU will be routed to the MicroSD card reader. The UART pins will be routed to the GPS module. The I2C pins will be routed to the Magnometer, Temperature Sensor, IMU, and the Pressure Sensor. The GPIO pins seen on the left of the schematic will be routed to the power system. The SYS_J pins will be routed to pinholes used for programming the microcontroller. There are also 3 GPIO output pins that will be utilized for the RGB LED. There will also be a Ring Crystal Oscillator attached to the MCU as well for the clock. All of the detailed routings for these can be seen in the PCB Subsystem Detailed Design.
 <br><br>
 
 ## Buildable Schematic (add paragraph)
-The schematic should be relevant to the design and provide ample details necessary for constructing the model. It must be comprehensive so that someone, with no prior knowledge of the design, can easily understand it. Each related component's value and measurement should be clearly mentioned.
-
-*<div align="center">![MCU Pinout](https://hackmd.io/_uploads/rklF0PyxXx.png)</div>*
+*<div align="center">![MCU Pinout](https://hackmd.io/_uploads/Bkv15iglXx.png)</div>*
 *<div align="center">Figure 1: MCU Pinout Schematic</div>*
-
-- SPI
-- UART
-- GPIO
-- I2C
 <br><br>
 
 ## Flowchart
@@ -69,13 +62,13 @@ The schematic should be relevant to the design and provide ample details necessa
 
 <br><br>
 
-## Bill of Materials (BOM) (NEEDS UPDATE)
-| Component | Part # | Cost Per ($) | Quantity | Total cost ($) |
+## Bill of Materials (BOM)
+| Component | Part # | Cost Per ($) | Quantity | Link |
 | --- | --- | --- | --- | --- |
-| MCU Devboard | STM32G474RET6 Nucleo | 20.13 | 2 | 40.26 |
-| MCU | STM32G474RET6 | 10.70 | 2 | 21.40 |
-| Programmer | STLINK-V3MINIE | 25.51 | 2 | 51.02
-| Programmer Cable | TC2030-CTX-NL-STDC14 | 43.00 | 2 | 86.00 |
+| MCU Devboard | STM32G474RET6 Nucleo | 20.13 | 1 | [Link](https://www.digikey.com/en/products/detail/stmicroelectronics/NUCLEO-G474RE/10231585) |
+| MCU | STM32G474RET6 | 10.70 | 1 | [Link](https://www.digikey.com/en/products/detail/stmicroelectronics/STM32G474RET6/10326780) |
+| Programmer | STLINK-V3MINIE | 25.51 | 1 | [Link](https://www.digikey.com/en/products/detail/stmicroelectronics/STLINK-V3MINIE/16284301) |
+| Programmer Cable | TC2030-CTX-NL-STDC14 | 43.00 | 1 | [Link](https://www.tag-connect.com/product/tc2030-ctx-nl-stdc14-for-use-with-stm32-processors-with-stlink-v3) |
 <br><br>
 
 ## Analysis
