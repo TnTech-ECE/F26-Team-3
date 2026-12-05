@@ -59,8 +59,8 @@ The MicroSD reader shall interact with the MCU on the software level and shall i
 
 ## Flowchart
 
-*<div align="center">![Figure 5](../../Documentation/Flowcharts/SD Card is inserted.png)</div>*
-*<div align="center">Figure 5 – Micro SD Card Slot Schematic</div>*
+*<div align="center">![Figure 5](../../Documentation/Flowcharts/Dataflowchart.png)</div>*
+*<div align="center">Figure 6 – Micro SD Card Slot Schematic</div>*
 
 </div>
 
